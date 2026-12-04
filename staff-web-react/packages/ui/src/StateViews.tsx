@@ -47,7 +47,7 @@ export function ErrorBlock({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-2 rounded-lg bg-[#2878B8] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#1F6399]"
+          className="mt-2 rounded-lg bg-(--portal-blue) px-4 py-2 text-sm font-bold text-white transition hover:bg-(--action-hover)"
         >
           Thử lại
         </button>

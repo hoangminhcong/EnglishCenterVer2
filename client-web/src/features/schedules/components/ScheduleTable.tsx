@@ -19,7 +19,7 @@ export default function ScheduleTable({ items, startIndex, onConsultClick }: Sch
       <div className="overflow-x-auto">
         <table className="w-full min-w-[900px] border-collapse text-left">
           <thead>
-            <tr className="bg-[#75BDEB] text-xs font-bold uppercase tracking-wider text-white sm:text-[13px]">
+            <tr className="bg-[#D9EAF5] text-xs font-bold uppercase tracking-wider text-[#21455D] sm:text-[13px]">
               <th scope="col" className="w-14 px-3 py-3.5 text-center">
                 STT
               </th>
@@ -89,7 +89,7 @@ export default function ScheduleTable({ items, startIndex, onConsultClick }: Sch
                       type="button"
                       disabled={item.status === 'cancelled'}
                       onClick={() => onConsultClick(item)}
-                      className="whitespace-nowrap rounded border border-[#75BDEB] bg-white px-4 py-1.5 text-xs font-semibold text-[#2878B8] transition-colors hover:bg-[#2878B8] hover:text-white disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400"
+                      className="whitespace-nowrap rounded border border-[#bfd3e0] bg-[#eff6fa] px-4 py-1.5 text-xs font-bold text-[#214d67] transition-colors enabled:hover:bg-[#c3e2f5] disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400"
                     >
                       Nhận tư vấn
                     </button>}

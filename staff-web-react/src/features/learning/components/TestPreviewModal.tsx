@@ -116,7 +116,7 @@ function TestPreviewModalBody({
                   onClick={() => setSelectedPart(part.partNumber as ToeicPartNumber)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                     active
-                      ? 'bg-[#2878B8] text-white'
+                      ? 'bg-(--tab-active) text-(--action-ink)'
                       : 'border border-[#DCEAF3] bg-[#F8FBFD] text-[#243B53] hover:bg-[#EAF6FD]'
                   }`}
                 >
@@ -337,7 +337,7 @@ function TestPreviewModalBody({
                         : isWrong
                           ? 'border-[#B93A2E] bg-[#B93A2E] text-white'
                           : answered
-                            ? 'border-[#2878B8] bg-[#2878B8] text-white'
+                            ? 'border-(--action-border) bg-(--tab-active) text-(--action-ink)'
                             : 'border-[#DCEAF3] bg-[#F8FBFD] text-[#243B53] hover:border-[#75BDEB]'
                     }`}
                   >

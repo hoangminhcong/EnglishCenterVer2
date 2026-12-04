@@ -117,7 +117,7 @@ export function StudentAssignmentsPage() {
   const exam = original?.isDemoTest
   return (
     <div className="sc-stack">
-      <div className="sc-switch" role="group" aria-label="Bài tập và điểm danh">
+      <div className="sc-switch" role="group" data-attendance={attendance} aria-label="Bài tập và điểm danh">
         {['Nộp BTVN & điền điểm', 'Lịch sử điểm danh'].map((label, i) => (
           <button
             key={label}
@@ -197,7 +197,7 @@ export function StudentAssignmentsPage() {
                 />
               </label>
             </div>
-            <div className="sc-stack" key={filter}>
+            <div className="sc-stack sc-enter" key={filter}>
               {rows.map((a) => {
                 const url = toSafeHttpUrl(a.driveLink),
                   attachment = toSafeHttpUrl(a.original?.attachmentUrl)
@@ -225,7 +225,7 @@ export function StudentAssignmentsPage() {
                             ] ?? a.status)}
                       </span>
                     </header>
-                    {a.paragraphs && (
+                    {!!a.paragraphs?.length && (
                       <div className="sc-sheet">
                         {a.paragraphs.map((p, i) => {
                           const Heading = p.kind === 'heading' ? 'h3' : 'p'

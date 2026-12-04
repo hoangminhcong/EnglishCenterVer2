@@ -45,7 +45,7 @@ export function SalesDashboardPage() {
   }
   return (
     <section className="wf">
-      <h1>Sales Dashboard & Khách hàng</h1>
+      <h1>Khách hàng</h1>
       <div className="wf-grid">
         {[
           ['customersInMonth', 'Khách hàng trong tháng'],

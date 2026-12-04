@@ -839,7 +839,7 @@ export function StudyZoneExerciseEditorPage() {
                           : isWrong
                             ? 'border-[#B93A2E] bg-[#B93A2E] text-white'
                             : answered
-                              ? 'border-[#2878B8] bg-[#2878B8] text-white'
+                              ? 'border-(--action-border) bg-(--tab-active) text-(--action-ink)'
                               : 'border-[#DCEAF3] bg-[#F8FBFD] text-[#243B53] hover:border-[#75BDEB]'
                       }`}
                     >

@@ -490,6 +490,9 @@ for (const role of ['ADMIN', 'SALES', 'TEACHER', 'ACADEMIC'] as const) {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Điều hướng nghiệp vụ theo vai trò' })
     await expect(nav.getByRole('link')).toHaveCount(menu.length)
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(role === 'ADMIN' ? 1 : 0)
+    await expect(page.getByText('English Center – Cổng Quản trị & Vận hành', { exact: true })).toHaveCount(role === 'ADMIN' ? 1 : 0)
+    if (role === 'SALES') await expect(nav.getByRole('link', { name: 'Khách hàng', exact: true })).toBeVisible()
     await expect(page.locator('aside').getByText('Tài khoản của tôi')).toHaveCount(0)
     await page.getByRole('button', { name: /^Tài khoản / }).click()
     await expect(page.getByRole('link', { name: 'Thông tin tài khoản' })).toHaveAttribute(
@@ -502,6 +505,7 @@ for (const role of ['ADMIN', 'SALES', 'TEACHER', 'ACADEMIC'] as const) {
       await nav.getByRole('link', { name: item.title, exact: true }).click()
       await expect(page).toHaveURL(new RegExp(item.path + '$'))
       await expect(page.locator('main h1, main h2').first()).toBeVisible()
+      if (role !== 'ADMIN') await expect(page.locator('main h1')).toHaveCSS('width', '1px')
       await expect(page.getByText('Unexpected Application Error!')).toHaveCount(0)
     }
     expect(errors).toEqual([])

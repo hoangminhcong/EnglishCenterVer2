@@ -183,7 +183,7 @@ export function StudentSchedulePage() {
                             onClick={() =>
                               navigate(`/student/assignments?open=${dl.id}`)
                             }
-                            className="mt-1.5 inline-flex items-center rounded-[10px] bg-[#EAF6FD] px-2.5 py-1 text-[12.5px] font-semibold text-[#2878B8] transition hover:brightness-95"
+                            className="mt-1.5 inline-flex items-center rounded-[10px] bg-(--action-surface) px-2.5 py-1 text-[12.5px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active)"
                           >
                             Mở bài
                           </button>
@@ -233,7 +233,7 @@ export function StudentSchedulePage() {
           onClick={() =>
             setSelectedWeekState(Math.max(0, activeWeekIndex - 1))
           }
-          className="inline-flex items-center rounded-[10px] bg-[#EAF6FD] px-3 py-1.5 text-[13px] font-semibold text-[#2878B8] transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center rounded-[10px] bg-(--action-surface) px-3 py-1.5 text-[13px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active) disabled:cursor-not-allowed disabled:opacity-50"
         >
           Tuần trước
         </button>
@@ -243,8 +243,8 @@ export function StudentSchedulePage() {
           onClick={() => setSelectedWeekState(null)}
           className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition ${
             selectedWeekState === null
-              ? 'border-[#2878B8] bg-[#2878B8] text-white'
-              : 'border-[#DCEAF3] bg-white text-[#243B53] hover:bg-[#EAF6FD]'
+              ? 'border-[#aacbdc] bg-(--tab-active) text-(--action-ink)'
+              : 'border-(--rule) bg-(--tab-surface) text-(--tab-inactive-ink) hover:bg-(--tab-active)'
           }`}
         >
           Tuần hiện tại
@@ -256,7 +256,7 @@ export function StudentSchedulePage() {
           onClick={() =>
             setSelectedWeekState(Math.min(maxWeekIndex, activeWeekIndex + 1))
           }
-          className="inline-flex items-center rounded-[10px] bg-[#EAF6FD] px-3 py-1.5 text-[13px] font-semibold text-[#2878B8] transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center rounded-[10px] bg-(--action-surface) px-3 py-1.5 text-[13px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active) disabled:cursor-not-allowed disabled:opacity-50"
         >
           Tuần tiếp theo
         </button>
@@ -336,7 +336,7 @@ export function StudentSchedulePage() {
                     onClick={() =>
                       navigate(`/student/assignments?open=${a.id}`)
                     }
-                    className="inline-flex items-center rounded-[10px] bg-[#2878B8] px-3 py-1.5 text-[13px] font-semibold text-white transition hover:bg-[#1F6399]"
+                    className="inline-flex items-center rounded-[10px] bg-(--blue) px-3 py-1.5 text-[13px] font-semibold text-white transition hover:bg-(--deep)"
                   >
                     Mở bài
                   </button>

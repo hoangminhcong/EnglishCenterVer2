@@ -723,6 +723,20 @@
           ]
         }
       ]
+    },
+    {
+      "code": "BTVN02",
+      "title": "Bài tập buổi 2",
+      "status": "passed",
+      "driveLink": "",
+      "paragraphs": []
+    },
+    {
+      "code": "BTVN01",
+      "title": "Bài tập buổi 1",
+      "status": "passed",
+      "driveLink": "",
+      "paragraphs": []
     }
   ],
   "attendance": [

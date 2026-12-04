@@ -2,7 +2,12 @@
   --ec-font-sans: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
   --ec-staff-bg: #f5fafe;
   --ec-staff-text: #243b53;
-  --portal-blue: #176daa;
+  --portal-blue: #235e83;
+  --action-hover: #194965;
+  --action-surface: #eff6fa;
+  --action-ink: #214d67;
+  --action-border: #bfd3e0;
+  --action-danger: #a33436;
   --portal-ink: #19354e;
   --portal-secondary: #4b657a;
   --portal-meta: #62788a;

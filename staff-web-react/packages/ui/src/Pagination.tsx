@@ -45,7 +45,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
         aria-label="Trang trước"
         disabled={page === 1}
         onClick={() => onChange(page - 1)}
-        className={`${itemBaseClass} bg-white text-[#243B53] shadow-sm hover:bg-[#EAF6FD] disabled:opacity-40`}
+        className={`${itemBaseClass} bg-(--action-surface) text-(--action-ink) shadow-sm enabled:hover:bg-(--tab-active) disabled:opacity-40`}
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -59,8 +59,8 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
             onClick={() => onChange(token)}
             className={`${itemBaseClass} ${
               token === page
-                ? 'bg-[#2878B8] text-white shadow'
-                : 'bg-white text-[#243B53] shadow-sm hover:bg-[#EAF6FD]'
+                ? 'bg-(--tab-active) text-(--action-ink) shadow'
+                : 'bg-(--action-surface) text-(--action-ink) shadow-sm enabled:hover:bg-(--tab-active)'
             }`}
           >
             {token}
@@ -81,7 +81,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
         aria-label="Trang sau"
         disabled={page === totalPages}
         onClick={() => onChange(page + 1)}
-        className={`${itemBaseClass} bg-white text-[#243B53] shadow-sm hover:bg-[#EAF6FD] disabled:opacity-40`}
+        className={`${itemBaseClass} bg-(--action-surface) text-(--action-ink) shadow-sm enabled:hover:bg-(--tab-active) disabled:opacity-40`}
       >
         <ChevronRight className="h-4 w-4" />
       </button>

@@ -1,5 +1,6 @@
 import { ArrowLeft, BookOpenCheck, ChevronDown, House, Trophy } from 'lucide-react'
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
+import type { CSSProperties } from 'react'
 import UserAccountDropdown from '@/features/auth/components/UserAccountDropdown'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { PortalToastProvider } from '@/features/student-portal/components/PortalToast'
@@ -16,6 +17,7 @@ export default function StudentLayout({ demo = false }: { demo?: boolean }) {
   const { isStudent } = useAuth()
   const location = useLocation()
   const base = demo ? '/demo/student' : '/student'
+  const activeIndex = navigation.findIndex(({ path }) => location.pathname === base + '/' + path)
   usePageTitle('Khóa học của tôi')
   if (!demo && !isStudent)
     return <Navigate to="/login" state={{ from: location.pathname + location.search }} replace />
@@ -53,9 +55,10 @@ export default function StudentLayout({ demo = false }: { demo?: boolean }) {
                 )}
               </div>
             </div>
-            <nav aria-label="Điều hướng học viên" className="sc-nav">
+            <nav aria-label="Điều hướng học viên" className="sc-nav" data-selected={activeIndex >= 0}
+              style={{ '--selection-index': activeIndex } as CSSProperties}>
               {navigation.map(({ path, label, icon: Icon }) => (
-                <NavLink key={path} to={base + '/' + path}>
+                <NavLink key={path} viewTransition to={base + '/' + path}>
                   <Icon size={17} />
                   {label}
                 </NavLink>

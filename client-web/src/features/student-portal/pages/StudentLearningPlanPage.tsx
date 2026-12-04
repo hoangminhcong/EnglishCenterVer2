@@ -118,8 +118,8 @@ export function StudentLearningPlanPage() {
             onClick={() => setViewMode('list')}
             className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition ${
               viewMode === 'list'
-                ? 'border-[#2878B8] bg-[#2878B8] text-white'
-                : 'border-[#DCEAF3] bg-white text-[#243B53] hover:bg-[#EAF6FD]'
+                ? 'border-[#aacbdc] bg-(--tab-active) text-(--action-ink)'
+                : 'border-(--rule) bg-(--tab-surface) text-(--tab-inactive-ink) hover:bg-(--tab-active)'
             }`}
           >
             Danh sách
@@ -130,8 +130,8 @@ export function StudentLearningPlanPage() {
             onClick={() => setViewMode('table')}
             className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition ${
               viewMode === 'table'
-                ? 'border-[#2878B8] bg-[#2878B8] text-white'
-                : 'border-[#DCEAF3] bg-white text-[#243B53] hover:bg-[#EAF6FD]'
+                ? 'border-[#aacbdc] bg-(--tab-active) text-(--action-ink)'
+                : 'border-(--rule) bg-(--tab-surface) text-(--tab-inactive-ink) hover:bg-(--tab-active)'
             }`}
           >
             Bảng tổng hợp
@@ -140,7 +140,7 @@ export function StudentLearningPlanPage() {
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#2878B8] px-3 py-1.5 text-[13px] font-semibold text-white transition hover:bg-[#1F6399]"
+            className="inline-flex items-center gap-1.5 rounded-[10px] bg-(--blue) px-3 py-1.5 text-[13px] font-semibold text-white transition hover:bg-(--deep)"
           >
             <Printer className="h-4 w-4" />
             <span>In kế hoạch</span>
@@ -283,7 +283,7 @@ export function StudentLearningPlanPage() {
                             : lesson.sessionNumber
                         )
                       }
-                      className="no-print inline-flex items-center rounded-[10px] bg-[#EAF6FD] px-3 py-1.5 text-[13px] font-semibold text-[#2878B8] transition hover:brightness-95"
+                      className="no-print inline-flex items-center rounded-[10px] bg-(--action-surface) px-3 py-1.5 text-[13px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active)"
                     >
                       {isExpanded ? 'Thu gọn' : 'Chi tiết'}
                     </button>
@@ -362,7 +362,7 @@ export function StudentLearningPlanPage() {
                                 `/student/assignments?open=${assignment.id}`
                               )
                             }
-                            className="no-print inline-flex items-center rounded-[10px] bg-[#EAF6FD] px-3 py-1.5 text-[13px] font-semibold text-[#2878B8] transition hover:brightness-95"
+                            className="no-print inline-flex items-center rounded-[10px] bg-(--action-surface) px-3 py-1.5 text-[13px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active)"
                           >
                             Mở bài
                           </button>

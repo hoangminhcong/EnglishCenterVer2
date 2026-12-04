@@ -155,7 +155,7 @@ export function StaffHeader({
             type="button"
             onClick={onOpenMobileSidebar}
             aria-label="Mở menu"
-            className="rounded-xl border border-[#DCEAF3] p-2 text-[#243B53] hover:bg-[#EAF6FD] lg:hidden"
+            className="rounded-xl border border-(--action-border) bg-(--action-surface) p-2 text-(--action-ink) hover:bg-(--tab-active) lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -165,7 +165,7 @@ export function StaffHeader({
             onClick={onToggleCollapse}
             aria-label={collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
             title={collapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
-            className="hidden rounded-xl border border-[#DCEAF3] p-2 text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8] lg:inline-flex"
+            className="hidden rounded-xl border border-(--action-border) bg-(--action-surface) p-2 text-(--action-ink) transition hover:bg-(--tab-active) hover:text-(--action-ink) lg:inline-flex"
           >
             {collapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
@@ -174,11 +174,11 @@ export function StaffHeader({
             )}
           </button>
 
-          <div className="flex items-center gap-2">
+          {session?.role === 'ADMIN' && (
             <span className="hidden text-sm font-bold text-[#243B53] md:inline">
               English Center – Cổng Quản trị & Vận hành
             </span>
-          </div>
+          )}
         </div>
 
         {user && (
@@ -192,7 +192,7 @@ export function StaffHeader({
                 }}
                 aria-expanded={notifOpen}
                 aria-label="Thông báo nhắc việc"
-                className="relative rounded-xl border border-[#DCEAF3] bg-white p-2 text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8]"
+                className="relative rounded-xl border border-(--action-border) bg-(--action-surface) p-2 text-(--action-ink) transition hover:bg-(--tab-active) hover:text-(--action-ink)"
               >
                 <Bell className="h-4 w-4" />
                 {visibleNotifications.length > 0 && (
@@ -231,7 +231,7 @@ export function StaffHeader({
                       key={item.id}
                       to={item.to}
                       onClick={() => setNotifOpen(false)}
-                      className="block rounded-xl border border-[#EEF4F8] bg-[#F8FBFD] p-2.5 transition hover:border-[#75BDEB] hover:bg-[#EAF6FD]"
+                      className="block rounded-xl border border-[#EEF4F8] bg-[#F8FBFD] p-2.5 transition hover:border-[#75BDEB] hover:bg-(--tab-active)"
                     >
                       <p className="text-xs font-bold text-[#243B53]">{item.title}</p>
                     </Link>
@@ -249,7 +249,7 @@ export function StaffHeader({
                 }}
                 aria-label={'Tài khoản ' + user.fullName}
                 aria-expanded={accountMenuOpen}
-                className="flex items-center gap-2.5 rounded-xl border border-[#DCEAF3] bg-white py-1.5 pr-2.5 pl-2 transition hover:border-[#75BDEB] hover:bg-[#F5FAFE]"
+                className="flex items-center gap-2.5 rounded-xl border border-(--action-border) bg-(--action-surface) py-1.5 pr-2.5 pl-2 transition hover:border-[#75BDEB] hover:bg-(--tab-surface)"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF6FD] text-xs font-extrabold text-[#2878B8]">
                   {getInitials(user.fullName)}
@@ -281,7 +281,7 @@ export function StaffHeader({
                     viewTransition
                     to="/profile"
                     onClick={() => setAccountMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8]"
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-(--tab-active) hover:text-(--action-ink)"
                   >
                     <UserCog className="h-4 w-4 text-[#2878B8]" />
                     <span>Thông tin tài khoản</span>
@@ -290,7 +290,7 @@ export function StaffHeader({
                     viewTransition
                     to="/profile?tab=password"
                     onClick={() => setAccountMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8]"
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-(--tab-active) hover:text-(--action-ink)"
                   >
                     <KeyRound className="h-4 w-4 text-[#2878B8]" />
                     <span>Đổi mật khẩu</span>
@@ -303,7 +303,7 @@ export function StaffHeader({
                     setAccountMenuOpen(false)
                     setConfirmLogoutOpen(true)
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#B93A2E] transition hover:bg-[#FDECE9]"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-(--action-danger) transition hover:bg-[#FDECE9]"
                 >
                   <LogOut className="h-4 w-4" />
                   <span>Đăng xuất hệ thống</span>

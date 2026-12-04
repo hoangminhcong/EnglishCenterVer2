@@ -163,7 +163,7 @@ export function StaffSidebar({ collapsed, mobileOpen, onCloseMobile }: StaffSide
 
           return (
             <div key={groupName}>
-              {!isCollapsedDesktop && (
+              {!isCollapsedDesktop && session?.role === 'ADMIN' && (
                 <p className="mb-1.5 px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">
                   {groupName}
                 </p>
@@ -189,8 +189,8 @@ export function StaffSidebar({ collapsed, mobileOpen, onCloseMobile }: StaffSide
                           }}
                           className={`flex w-full items-center justify-center rounded-xl px-2 py-2 text-sm transition ${
                             hasActiveChild
-                              ? 'bg-[#EAF6FD] font-bold text-[#2878B8]'
-                              : 'font-medium text-[#243B53] hover:bg-[#F5FAFE] hover:text-[#2878B8]'
+                              ? 'bg-(--tab-active) font-bold text-(--action-ink)'
+                              : 'font-medium text-[#243B53] hover:bg-(--tab-surface) hover:text-(--action-ink)'
                           }`}
                         >
                           <Icon className="h-4 w-4 shrink-0" />
@@ -206,8 +206,8 @@ export function StaffSidebar({ collapsed, mobileOpen, onCloseMobile }: StaffSide
                           onClick={() => toggleParentExpand(item.key, isOpen)}
                           className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition ${
                             hasActiveChild
-                              ? 'bg-[#EAF6FD]/70 font-bold text-[#2878B8]'
-                              : 'font-medium text-[#243B53] hover:bg-[#F5FAFE] hover:text-[#2878B8]'
+                              ? 'bg-(--tab-surface) font-bold text-(--action-ink)'
+                              : 'font-medium text-[#243B53] hover:bg-(--tab-surface) hover:text-(--action-ink)'
                           }`}
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
@@ -231,8 +231,8 @@ export function StaffSidebar({ collapsed, mobileOpen, onCloseMobile }: StaffSide
                                   className={({ isActive }) =>
                                     `flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition ${
                                       isActive
-                                        ? 'bg-[#EAF6FD] font-bold text-[#2878B8]'
-                                        : 'font-medium text-[#475569] hover:bg-[#F5FAFE] hover:text-[#2878B8]'
+                                        ? 'bg-(--tab-active) font-bold text-(--action-ink)'
+                                        : 'font-medium text-[#475569] hover:bg-(--tab-surface) hover:text-(--action-ink)'
                                     }`
                                   }
                                 >
@@ -260,8 +260,8 @@ export function StaffSidebar({ collapsed, mobileOpen, onCloseMobile }: StaffSide
                           isCollapsedDesktop ? 'justify-center px-2' : 'gap-2.5 px-3'
                         } ${
                           isActive
-                            ? 'bg-[#EAF6FD] font-bold text-[#2878B8]'
-                            : 'font-medium text-[#243B53] hover:bg-[#F5FAFE] hover:text-[#2878B8]'
+                            ? 'bg-(--tab-active) font-bold text-(--action-ink)'
+                            : 'font-medium text-[#243B53] hover:bg-(--tab-surface) hover:text-(--action-ink)'
                         }`
                       }
                     >

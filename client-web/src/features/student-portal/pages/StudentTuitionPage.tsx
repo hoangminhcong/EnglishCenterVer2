@@ -272,7 +272,7 @@ export function StudentTuitionPage() {
                                 onClick={() =>
                                   setSelectedReceiptCtx({ item, receipt: rcp })
                                 }
-                                className="no-print inline-flex items-center gap-1.5 rounded-[10px] bg-[#EAF6FD] px-3 py-1.5 text-[12.5px] font-semibold text-[#2878B8] transition hover:brightness-95"
+                                className="no-print inline-flex items-center gap-1.5 rounded-[10px] bg-(--action-surface) px-3 py-1.5 text-[12.5px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active)"
                               >
                                 <Eye className="h-3.5 w-3.5" />
                                 <span>Xem phiếu thu</span>
@@ -389,7 +389,7 @@ export function StudentTuitionPage() {
               <button
                 type="button"
                 onClick={handlePrintReceipt}
-                className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#2878B8] px-4 py-2 text-[14px] font-semibold text-white transition hover:bg-[#1F6399]"
+                className="inline-flex items-center gap-1.5 rounded-[10px] bg-(--blue) px-4 py-2 text-[14px] font-semibold text-white transition hover:bg-(--deep)"
               >
                 <Printer className="h-4 w-4" />
                 <span>In phiếu thu</span>
@@ -397,7 +397,7 @@ export function StudentTuitionPage() {
               <button
                 type="button"
                 onClick={() => setSelectedReceiptCtx(null)}
-                className="inline-flex items-center rounded-[10px] bg-[#EAF6FD] px-4 py-2 text-[14px] font-semibold text-[#2878B8] transition hover:brightness-95"
+                className="inline-flex items-center rounded-[10px] bg-(--action-surface) px-4 py-2 text-[14px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active)"
               >
                 Đóng
               </button>

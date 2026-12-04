@@ -60,7 +60,7 @@ export function Modal({
           type="button"
           onClick={onClose}
           aria-label="Đóng hộp thoại"
-          className="rounded-lg p-1.5 text-[#64748B] transition hover:bg-[#EAF6FD] hover:text-[#243B53]"
+          className="rounded-lg p-1.5 text-(--action-ink) transition hover:bg-(--tab-surface)"
         >
           <X className="h-4 w-4" />
         </button>

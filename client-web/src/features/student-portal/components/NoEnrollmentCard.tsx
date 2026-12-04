@@ -16,14 +16,14 @@ export function NoEnrollmentCard({ studentName }: { studentName: string }) {
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
         <Link
           to="/courses"
-          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#2878B8] px-4 py-2.5 text-[14px] font-semibold text-white transition hover:brightness-110"
+          className="inline-flex items-center gap-1.5 rounded-[10px] bg-(--blue) px-4 py-2.5 text-[14px] font-semibold text-white transition hover:bg-(--deep)"
         >
           <GraduationCap className="h-4 w-4" />
           <span>Xem khóa học tại trung tâm</span>
         </Link>
         <Link
           to="/schedule"
-          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#EAF6FD] px-4 py-2.5 text-[14px] font-semibold text-[#2878B8] transition hover:brightness-95"
+          className="inline-flex items-center gap-1.5 rounded-[10px] bg-(--action-surface) px-4 py-2.5 text-[14px] font-semibold text-(--action-ink) transition hover:bg-(--tab-active)"
         >
           <Calendar className="h-4 w-4" />
           <span>Lịch khai giảng</span>

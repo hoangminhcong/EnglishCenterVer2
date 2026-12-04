@@ -121,7 +121,7 @@ export const staffPages = [
     role: 'SALES',
     path: '/sales/dashboard',
     icon: 'sales_dashboard',
-    title: 'Sales Dashboard & Khách hàng',
+    title: 'Khách hàng',
     permission: 'sales.dashboard.view',
   },
   {

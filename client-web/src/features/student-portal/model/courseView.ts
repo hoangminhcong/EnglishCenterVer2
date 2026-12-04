@@ -72,10 +72,10 @@ function demoView(): CourseView {
     driveLink: links[a.code] ?? a.driveLink,
     status: links[a.code] ? 'submitted' : a.status,
   }))
-  const totals = [...fixture.totals]
-  totals[1] += fixture.assignments.filter((a) => a.status === 'todo' && links[a.code]).length
+  const totals = assignmentTotals(assignments)
   const dashboard = fixture.dashboard.map((c) => [...c])
   dashboard[1][1] = totals[1] + '/' + totals[0]
+  dashboard[1][2] = `Đạt ${totals[2]}, chưa đạt ${totals[3]}, còn thiếu ${totals[4]}`
   return { ...fixture, enrollmentId: 'EC-S01-demo', totals, dashboard, assignments }
 }
 
@@ -91,7 +91,11 @@ function gradeRow(data: StudentPortalDataset, type: 'mid' | 'final') {
   const sum = (...points: (number | null)[]) =>
     points.every((v): v is number => v !== null) ? points.reduce((a, b) => a + b, 0) : null
   const lc = [score('p1'), score('p2'), score('p3'), score('p4')]
-  const rc = [score('p5'), score('p6'), score('p7s'), sum(score('p7d'), score('p7t'))]
+  // Some grade sheets report all 25 double/triple passage questions in one column.
+  const pairedPassages = parts?.p7d?.total === 25 && !parts.p7t?.total
+    ? score('p7d')
+    : sum(score('p7d'), score('p7t'))
+  const rc = [score('p5'), score('p6'), score('p7s'), pairedPassages]
   return {
     name,
     values: [
@@ -104,6 +108,17 @@ function gradeRow(data: StudentPortalDataset, type: 'mid' | 'final') {
       record.totalScore,
     ],
   }
+}
+
+function assignmentTotals(assignments: Pick<CourseAssignment, 'status' | 'missing'>[]) {
+  const count = (status: string) => assignments.filter((a) => a.status === status).length
+  return [
+    assignments.length,
+    assignments.length - count('todo'),
+    count('passed'),
+    count('failed'),
+    assignments.filter((a) => a.missing).length,
+  ]
 }
 
 function liveView(data: StudentPortalDataset): CourseView | undefined {
@@ -123,14 +138,7 @@ function liveView(data: StudentPortalDataset): CourseView | undefined {
       missing: a.isOverdue && a.submission.status === 'todo',
       original: a,
     }))
-  const count = (status: string) => assignments.filter((a) => a.status === status).length
-  const totals = [
-    assignments.length,
-    assignments.length - count('todo'),
-    count('passed'),
-    count('failed'),
-    assignments.filter((a) => a.missing).length,
-  ]
+  const totals = assignmentTotals(assignments)
   const statuses = data.attendance.map((a) =>
     resolveStudentAttendanceStatus(a.status, a.teacherStatus),
   )
