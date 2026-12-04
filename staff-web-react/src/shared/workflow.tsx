@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { Modal } from '@english-center/ui'
+import { formatDate, formatDateTimeVi } from '@english-center/utils'
 import { keyOf, text, type Row } from '@/services/api/workflow'
 
 export type Option = readonly [string, string]
@@ -55,11 +56,21 @@ export function tabs<Value extends string>(
 ) {
   return (
     <div className="wf-tabs" role="group" aria-label="Chuyển thẻ">
-      {options.map(([v, l]) => (
-        <button type="button" key={v} aria-pressed={v === current} onClick={() => change(v)}>
-          {l}
-        </button>
-      ))}
+      <div
+        className="wf-tab-track"
+        style={
+          {
+            '--tab-count': options.length,
+            '--tab-index': options.findIndex(([value]) => value === current),
+          } as CSSProperties
+        }
+      >
+        {options.map(([v, l]) => (
+          <button type="button" key={v} aria-pressed={v === current} onClick={() => change(v)}>
+            {l}
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
@@ -88,13 +99,20 @@ export function table(
   empty = 'Chưa có dữ liệu phù hợp.',
   selection?: { name: string; label: string; value: string; onChange: (key: string) => void },
 ) {
+  const numericColumns = headers.map((h) =>
+    /^(sĩ số|số buổi|học phí|số tiền|thứ tự|buổi|tổng điểm|số câu đúng|điểm (nghe|đọc)|p[1-7]\b)/i.test(
+      h,
+    ),
+  )
   return (
-    <div className="wf-table">
-      <table>
+    <div className="wf-table staff-table-frame">
+      <table className="staff-table">
         <thead>
           <tr>
             {headers.map((h, i) => (
-              <th key={i}>{h}</th>
+              <th key={i} scope="col" className={numericColumns[i] ? 'table-number' : undefined}>
+                {h}
+              </th>
             ))}
           </tr>
         </thead>
@@ -108,7 +126,7 @@ export function table(
                 onClick={selection ? () => selection.onChange(key) : undefined}
               >
                 {cells.map((v, i) => (
-                  <td key={i}>
+                  <td key={i} className={numericColumns[i] ? 'table-number' : undefined}>
                     {selection && i === 0 && (
                       <span className="choice-indicator">
                         <input
@@ -124,13 +142,7 @@ export function table(
                         <Check size={14} aria-hidden="true" />
                       </span>
                     )}
-                    {typeof v === 'string' &&
-                    stateTones[v] &&
-                    /trạng thái|cam kết|nộp đơn/i.test(headers[i]) ? (
-                      <span className={'state-pill ' + stateTones[v]}>{v}</span>
-                    ) : (
-                      v || (v === 0 ? 0 : '—')
-                    )}
+                    {displayCell(headers[i], v)}
                   </td>
                 ))}
               </tr>
@@ -146,6 +158,23 @@ export function table(
       </table>
     </div>
   )
+}
+function displayCell(header: string, value: ReactNode) {
+  if (value == null || value === '' || value === '—') {
+    return <span className="table-muted">{header === 'Giảng viên' ? 'Chưa phân công' : '—'}</span>
+  }
+  if (typeof value !== 'string') return value
+  if (header === 'Mã lớp') return <span className="table-code">{value}</span>
+  if (stateTones[value] && /trạng thái|cam kết|nộp đơn/i.test(header)) {
+    return <span className={'state-pill ' + stateTones[value]}>{value}</span>
+  }
+  if (/ngày|khai giảng|thời điểm/i.test(header) && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return <time dateTime={value}>{formatDate(value)}</time>
+  }
+  if (/thời điểm|ngày/i.test(header) && /^\d{4}-\d{2}-\d{2}T/.test(value)) {
+    return <time dateTime={value}>{formatDateTimeVi(value)}</time>
+  }
+  return value
 }
 export function field(
   label: string,

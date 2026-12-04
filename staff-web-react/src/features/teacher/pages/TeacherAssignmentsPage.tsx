@@ -123,7 +123,7 @@ export function TeacherAssignmentsPage() {
       </div>
       {feedback(picker.classes, catalog, data, save)}
       {table(
-        ['Họ và tên', 'Link nộp bài', 'Trạng thái', 'Nhận xét'],
+        ['Họ và tên', 'Liên kết bài nộp', 'Trạng thái', 'Nhận xét'],
         roster.map((r) => {
           const id = keyOf(r, 'enrollmentId'),
             href = safeLink(text(r, 'submissionUrl')),

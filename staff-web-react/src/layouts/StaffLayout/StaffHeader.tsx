@@ -59,6 +59,10 @@ export function StaffHeader({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        const menu = [notifRef.current, accountMenuRef.current].find((item) =>
+          item?.querySelector('.portal-popover')?.contains(document.activeElement),
+        )
+        menu?.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus()
         setNotifOpen(false)
         setAccountMenuOpen(false)
       }
@@ -198,39 +202,42 @@ export function StaffHeader({
                 )}
               </button>
 
-              {notifOpen && (
-                <div className="portal-popover absolute -right-12 sm:right-0 mt-2 w-80 max-w-[90vw] rounded-2xl border border-[#DCEAF3] bg-white p-3 shadow-xl">
-                  <div className="flex items-center justify-between border-b border-[#DCEAF3] pb-2">
-                    <span className="text-xs font-extrabold uppercase tracking-wide text-[#243B53]">
-                      Nhắc việc trực tuyến theo vai trò
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setNotifOpen(false)}
-                      className="text-xs font-semibold text-[#2878B8] hover:underline"
-                    >
-                      Đóng
-                    </button>
-                  </div>
-                  <div className="mt-2 space-y-2">
-                    {isLoading && <p role="status">Đang tải nhắc việc…</p>}
-                    {error && <p role="alert">{error.message}</p>}
-                    {!isLoading && !error && !visibleNotifications.length && (
-                      <p>Chưa có nhắc việc.</p>
-                    )}
-                    {visibleNotifications.map((item) => (
-                      <Link
-                        key={item.id}
-                        to={item.to}
-                        onClick={() => setNotifOpen(false)}
-                        className="block rounded-xl border border-[#EEF4F8] bg-[#F8FBFD] p-2.5 transition hover:border-[#75BDEB] hover:bg-[#EAF6FD]"
-                      >
-                        <p className="text-xs font-bold text-[#243B53]">{item.title}</p>
-                      </Link>
-                    ))}
-                  </div>
+              <div
+                hidden={!notifOpen}
+                inert={!notifOpen}
+                className="portal-popover absolute -right-12 sm:right-0 mt-2 w-80 max-w-[90vw] rounded-2xl border border-[#DCEAF3] bg-white p-3 shadow-xl"
+              >
+                <div className="flex items-center justify-between border-b border-[#DCEAF3] pb-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wide text-[#243B53]">
+                    Nhắc việc trực tuyến theo vai trò
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setNotifOpen(false)}
+                    className="text-xs font-semibold text-[#2878B8] hover:underline"
+                  >
+                    Đóng
+                  </button>
                 </div>
-              )}
+                <div className="mt-2 space-y-2">
+                  {isLoading && <p role="status">Đang tải nhắc việc…</p>}
+                  {error && <p role="alert">{error.message}</p>}
+                  {!isLoading && !error && !visibleNotifications.length && (
+                    <p>Chưa có nhắc việc.</p>
+                  )}
+                  {visibleNotifications.map((item) => (
+                    <Link
+                      viewTransition
+                      key={item.id}
+                      to={item.to}
+                      onClick={() => setNotifOpen(false)}
+                      className="block rounded-xl border border-[#EEF4F8] bg-[#F8FBFD] p-2.5 transition hover:border-[#75BDEB] hover:bg-[#EAF6FD]"
+                    >
+                      <p className="text-xs font-bold text-[#243B53]">{item.title}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div ref={accountMenuRef} className="relative">
@@ -254,56 +261,54 @@ export function StaffHeader({
                     <span>{roleSummary}</span>
                   </p>
                 </div>
-                <ChevronDown className="h-4 w-4 text-[#64748B]" />
+                <ChevronDown className="menu-chevron h-4 w-4 text-[#64748B]" />
               </button>
 
-              {accountMenuOpen && (
-                <div className="portal-popover absolute right-0 mt-2 w-64 rounded-2xl border border-[#DCEAF3] bg-white p-2 shadow-xl">
-                  <div className="border-b border-[#EEF4F8] px-3 py-2.5">
-                    <p className="truncate text-sm font-extrabold text-[#243B53]">
-                      {user.fullName}
-                    </p>
-                    <p className="truncate text-xs text-[#64748B]">
-                      {user.employeeCode || user.branchName}
-                    </p>
-                    <p className="mt-0.5 truncate text-[11px] text-[#2878B8]">{user.email}</p>
-                  </div>
-
-                  <div className="mt-1 space-y-0.5">
-                    <Link
-                      to="/profile"
-                      onClick={() => setAccountMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8]"
-                    >
-                      <UserCog className="h-4 w-4 text-[#2878B8]" />
-                      <span>Thông tin tài khoản</span>
-                    </Link>
-
-                    <Link
-                      to="/profile?tab=password"
-                      onClick={() => setAccountMenuOpen(false)}
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8]"
-                    >
-                      <KeyRound className="h-4 w-4 text-[#2878B8]" />
-                      <span>Đổi mật khẩu</span>
-                    </Link>
-                  </div>
-
-                  <div className="my-1 border-t border-[#EEF4F8]" />
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountMenuOpen(false)
-                      setConfirmLogoutOpen(true)
-                    }}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#B93A2E] transition hover:bg-[#FDECE9]"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>Đăng xuất hệ thống</span>
-                  </button>
+              <div
+                hidden={!accountMenuOpen}
+                inert={!accountMenuOpen}
+                className="portal-popover absolute right-0 mt-2 w-64 rounded-2xl border border-[#DCEAF3] bg-white p-2 shadow-xl"
+              >
+                <div className="border-b border-[#EEF4F8] px-3 py-2.5">
+                  <p className="truncate text-sm font-extrabold text-[#243B53]">{user.fullName}</p>
+                  <p className="truncate text-xs text-[#64748B]">
+                    {user.employeeCode || user.branchName}
+                  </p>
+                  <p className="mt-0.5 truncate text-[11px] text-[#2878B8]">{user.email}</p>
                 </div>
-              )}
+                <div className="mt-1 space-y-0.5">
+                  <Link
+                    viewTransition
+                    to="/profile"
+                    onClick={() => setAccountMenuOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8]"
+                  >
+                    <UserCog className="h-4 w-4 text-[#2878B8]" />
+                    <span>Thông tin tài khoản</span>
+                  </Link>
+                  <Link
+                    viewTransition
+                    to="/profile?tab=password"
+                    onClick={() => setAccountMenuOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#243B53] transition hover:bg-[#EAF6FD] hover:text-[#2878B8]"
+                  >
+                    <KeyRound className="h-4 w-4 text-[#2878B8]" />
+                    <span>Đổi mật khẩu</span>
+                  </Link>
+                </div>
+                <div className="my-1 border-t border-[#EEF4F8]" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAccountMenuOpen(false)
+                    setConfirmLogoutOpen(true)
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-[#B93A2E] transition hover:bg-[#FDECE9]"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Đăng xuất hệ thống</span>
+                </button>
+              </div>
             </div>
           </div>
         )}

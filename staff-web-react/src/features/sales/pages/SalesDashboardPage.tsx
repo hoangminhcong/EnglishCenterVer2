@@ -92,21 +92,21 @@ export function SalesDashboardPage() {
           mine
             ? [
                 'Họ tên',
-                'SĐT',
+                'Số điện thoại',
                 'Facebook',
                 'Trường',
                 'Gmail',
                 'Trình độ',
                 'Mục tiêu',
-                'Test đầu vào',
+                'Kiểm tra đầu vào',
                 'Thao tác',
               ]
             : [
                 'Họ tên',
-                'SĐT',
+                'Số điện thoại',
                 'Facebook',
                 'Trường',
-                'Cần TOEIC để',
+                'Mục đích học TOEIC',
                 'Trình độ',
                 'Mục tiêu',
                 'Lộ trình quan tâm',

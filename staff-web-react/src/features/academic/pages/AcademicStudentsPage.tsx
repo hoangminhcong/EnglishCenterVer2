@@ -192,8 +192,8 @@ export function AcademicStudentsPage() {
           queue
             ? [
                 'Họ tên',
-                'SĐT',
-                'Khóa nguyện vọng',
+                'Số điện thoại',
+                'Khóa học mong muốn',
                 'Cơ sở cũ',
                 'Cơ sở mong muốn',
                 'Ca học',
@@ -203,7 +203,7 @@ export function AcademicStudentsPage() {
                 'Xếp lớp',
                 'Sửa cam kết',
               ]
-            : ['Họ tên', 'SĐT', 'Khóa học', 'Trạng thái', 'Cam kết', 'Hành động'],
+            : ['Họ tên', 'Số điện thoại', 'Khóa học', 'Trạng thái', 'Cam kết', 'Hành động'],
           data.map((r) => {
             const hold = text(r, 'type', 'requestType') === 'HOLD'
             return {

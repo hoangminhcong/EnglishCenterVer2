@@ -30,10 +30,10 @@ export function AcademicClassesPage() {
   const shifts = choices(rows(refs.data, 'schedules'), 'scheduleId', 'label', 'name')
   return (
     <section className="wf">
-      <h1>Quản lý lớp</h1>
+      <h1>Quản lý lớp học</h1>
       {tabs(
         [
-          ['CLASSES', 'Lớp'],
+          ['CLASSES', 'Danh sách lớp'],
           ['APPROVAL', 'Duyệt lớp'],
         ],
         tab,
@@ -58,7 +58,7 @@ export function AcademicClassesPage() {
             }),
             'Tất cả năm',
           )}
-          {select('Cơ sở', branch, setBranch, choices(rows(branches.data), 'id', 'name'), 'Tất cả')}
+          {select('Cơ sở', branch, setBranch, choices(rows(branches.data), 'id', 'name'), 'Tất cả cơ sở')}
           {!approval && can('classes.create') && (
             <button
               className="primary"
@@ -75,9 +75,9 @@ export function AcademicClassesPage() {
         {table(
           [
             'Tên khóa học',
-            'Tên lớp',
+            'Mã lớp',
             'Cơ sở',
-            'Khai giảng',
+            'Ngày khai giảng',
             'Lịch học',
             'Giảng viên',
             ...(approval ? ['Duyệt'] : []),
@@ -92,7 +92,7 @@ export function AcademicClassesPage() {
                 text(r, 'branch'),
                 text(r, 'startDate', 'startsOn'),
                 text(r, 'schedule'),
-                text(r, 'teacher'),
+                text(r, 'teacher', 'teacherName'),
                 ...(approval
                   ? [
                       <button
@@ -113,6 +113,7 @@ export function AcademicClassesPage() {
               ],
             }
           }),
+          approval ? 'Chưa có lớp cần duyệt theo bộ lọc này.' : 'Chưa có lớp phù hợp với bộ lọc.',
         )}
       </div>
       {open &&

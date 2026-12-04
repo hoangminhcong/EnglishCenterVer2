@@ -9,7 +9,6 @@ import {
   Building2,
   CalendarDays,
   CheckSquare,
-  ChevronDown,
   ChevronRight,
   ClipboardCheck,
   ClipboardList,
@@ -215,19 +214,16 @@ export function StaffSidebar({ collapsed, mobileOpen, onCloseMobile }: StaffSide
                             <Icon className="h-4 w-4 shrink-0" />
                             <span className="truncate">{item.label}</span>
                           </span>
-                          {isOpen ? (
-                            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
-                          ) : (
-                            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
-                          )}
+                          <ChevronRight className="sidebar-chevron h-3.5 w-3.5 shrink-0 text-[#64748B]" />
                         </button>
 
-                        {isOpen && (
+                        <div className="sidebar-disclosure" data-open={isOpen} inert={!isOpen}>
                           <div className="sidebar-children ml-4 space-y-0.5 border-l border-[#DCEAF3] pl-2.5">
                             {permittedChildren.map((child) => {
                               const ChildIcon = ICON_MAP[child.icon]
                               return (
                                 <NavLink
+                                  viewTransition
                                   key={child.key}
                                   to={child.path}
                                   end={child.end}
@@ -246,13 +242,14 @@ export function StaffSidebar({ collapsed, mobileOpen, onCloseMobile }: StaffSide
                               )
                             })}
                           </div>
-                        )}
+                        </div>
                       </div>
                     )
                   }
 
                   return (
                     <NavLink
+                      viewTransition
                       key={item.key}
                       to={item.path}
                       end={item.end}

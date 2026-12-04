@@ -110,7 +110,7 @@ export function TeacherAttendancePage() {
         >
           {table(
             [
-              'Mã HV & họ tên',
+              'Học viên và mã học viên',
               'Trạng thái hiện tại',
               'Chọn trạng thái điểm danh',
               'Ghi chú buổi học',

@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './workflow.css';
 @import './shell.css';
+@import './tables.css';
 @source "../../packages/ui/src";
 
 body {

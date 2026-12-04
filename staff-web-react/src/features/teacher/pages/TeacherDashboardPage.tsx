@@ -46,7 +46,7 @@ export function TeacherDashboardPage() {
       </section>
       <h2>Danh sách lớp đang giảng dạy</h2>
       {table(
-        ['Mã lớp', 'Khóa học', 'Lịch', 'Phòng', 'Sĩ số'],
+        ['Mã lớp', 'Khóa học', 'Lịch học', 'Phòng học', 'Sĩ số'],
         rows(dashboard.data, 'activeClasses').map((r) => ({
           key: keyOf(r, 'classId'),
           cells: [

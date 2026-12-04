@@ -17,7 +17,11 @@ export function StaffBreadcrumb() {
       aria-label="Breadcrumb"
       className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#64748B]"
     >
-      <Link to={homePath} className="inline-flex items-center gap-1 hover:text-[#2878B8]">
+      <Link
+        viewTransition
+        to={homePath}
+        className="inline-flex items-center gap-1 hover:text-[#2878B8]"
+      >
         <Home className="h-3.5 w-3.5" />
         <span>English Center</span>
       </Link>
