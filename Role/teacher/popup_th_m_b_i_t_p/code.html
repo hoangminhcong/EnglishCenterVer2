@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup thêm bài tập — English Center Teacher Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005696',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D6FB8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EAF1FF',
+        'on-primary-soft': '#00487F',
+        'secondary': '#49607D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D2E4FF',
+        'on-secondary-container': '#19324D',
+        'tertiary': '#814500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE2',
+        'on-tertiary-container': '#6D3900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'score-pass': '#DCFCE7',
+        'on-score-pass': '#166534',
+        'score-fail': '#FEE2E2',
+        'on-score-fail': '#B91C1C',
+        'pastel-purple': '#EDE9FE',
+        'on-pastel-purple': '#4C1D95',
+        'pastel-yellow': '#FEF08A',
+        'on-pastel-yellow': '#713F12',
+        'pastel-orange': '#FED7AA',
+        'on-pastel-orange': '#7C2D12',
+        'pastel-pink': '#FCE7F3',
+        'on-pastel-pink': '#831843',
+        'pastel-blue': '#DBEAFE',
+        'on-pastel-blue': '#1E3A8A',
+        'background': '#F8F9FF',
+        'on-background': '#191C20',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F3FA',
+        'surface-container': '#ECEEF4',
+        'surface-container-high': '#E6E8EF',
+        'surface-container-highest': '#E1E2E9',
+        'on-surface': '#191C20',
+        'on-surface-variant': '#414751',
+        'outline': '#717782',
+        'outline-variant': '#D5DCE6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+  <!-- Background Context (Bài tập screen behind modal) -->
+  <div class="min-h-[1024px] flex pointer-events-none select-none" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-60 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant">
+          <div class="font-headline text-title-lg font-bold text-primary-container tracking-tight">ENGLISH CENTER</div>
+          <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm uppercase">TEACHER PORTAL</span>
+        </div>
+        <div class="px-gutter-md py-gutter-lg">
+          <div class="px-gutter-md mb-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">GIẢNG VIÊN</div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">Teacher Dashboard</div>
+            <div class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">Lớp của tôi</div>
+            <div class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">Kế hoạch giảng dạy</div>
+            <div class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">Điểm danh</div>
+            <div class="px-gutter-md py-gutter-sm rounded bg-primary-soft text-primary font-label text-label-lg">Bài tập</div>
+            <div class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">Bảng điểm</div>
+            <div class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">Tiến độ học tập</div>
+            <div class="px-gutter-md py-gutter-sm text-on-surface-variant font-body text-body-md">Lịch giảng dạy</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-surface border-b border-outline-variant px-gutter-xl flex items-center justify-between">
+        <span class="font-title text-title-md text-on-surface">English Center – Cổng Quản trị &amp; Vận hành</span>
+      </header>
+      <div class="p-page-margin">
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg h-20"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-on-background/40 flex items-center justify-center p-gutter-xl overflow-y-auto">
+    <div class="bg-surface border border-outline-variant rounded-lg w-full max-w-4xl shadow-xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between bg-surface">
+        <h1 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Thêm bài tập về nhà</h1>
+        <a href="../bai-tap/BaiTap.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Đóng hộp thoại" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </a>
+      </div>
+
+      <!-- Modal Body (Strictly 2 fields: Số thứ tự BTVN, Nội dung bài tập) -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Field 1: Số thứ tự BTVN -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-64">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Số thứ tự BTVN</span>
+          <input type="text" value="BTVN 04" placeholder="Nhập số thứ tự BTVN..." class="w-full px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+        </label>
+
+        <!-- Field 2: Nội dung bài tập (Large Rich Text Editor) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant uppercase">Nội dung bài tập</span>
+          <div class="border border-outline-variant rounded-md overflow-hidden bg-surface flex flex-col">
+            <!-- Rich Text Toolbar -->
+            <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center gap-gutter-xs" role="toolbar" aria-label="Công cụ định dạng văn bản">
+              <button type="button" data-cmd="bold" title="In đậm" class="rte-btn px-2.5 py-1 rounded hover:bg-surface-container font-label text-label-lg text-on-surface">B</button>
+              <button type="button" data-cmd="italic" title="In nghiêng" class="rte-btn px-2.5 py-1 rounded hover:bg-surface-container font-body text-body-md italic text-on-surface">I</button>
+              <button type="button" data-cmd="underline" title="Gạch chân" class="rte-btn px-2.5 py-1 rounded hover:bg-surface-container font-body text-body-md underline text-on-surface">U</button>
+              <span class="w-px h-5 bg-outline-variant mx-1" aria-hidden="true"></span>
+              <button type="button" data-cmd="insertUnorderedList" title="Danh sách gạch đầu dòng" class="rte-btn inline-flex items-center justify-center p-1.5 rounded hover:bg-surface-container text-on-surface">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_list_bulleted</span>
+              </button>
+              <button type="button" data-cmd="insertOrderedList" title="Danh sách đánh số" class="rte-btn inline-flex items-center justify-center p-1.5 rounded hover:bg-surface-container text-on-surface">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_list_numbered</span>
+              </button>
+              <span class="w-px h-5 bg-outline-variant mx-1" aria-hidden="true"></span>
+              <button type="button" id="insert-link-btn" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded border border-outline-variant bg-surface text-primary-container font-label text-label-md hover:bg-primary-soft transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+                <span>Chèn liên kết (Hyperlink)</span>
+              </button>
+            </div>
+
+            <!-- Inline Hyperlink Popover (hidden by default, toggles on Chèn liên kết) -->
+            <div id="link-popover" class="hidden px-gutter-md py-gutter-sm bg-primary-soft border-b border-outline-variant flex flex-wrap items-center gap-gutter-sm">
+              <input id="link-text-input" type="text" placeholder="Cụm từ hiển thị (VD: Lesson 1 - Listening)" class="flex-1 min-w-48 px-gutter-sm py-1 rounded border border-outline-variant bg-surface font-body text-body-sm">
+              <input id="link-url-input" type="url" placeholder="Dán đường dẫn URL (https://...)" class="flex-1 min-w-56 px-gutter-sm py-1 rounded border border-outline-variant bg-surface font-body text-body-sm">
+              <button type="button" id="apply-link-btn" class="px-gutter-md py-1 rounded bg-primary-container text-on-primary-container font-label text-label-md">Gắn liên kết</button>
+            </div>
+
+            <!-- Editable Rich Text Area modeled on reference image-fe77cc.png -->
+            <div id="rte-editor" contenteditable="true" class="min-h-80 max-h-96 overflow-y-auto p-gutter-lg font-body text-body-md text-on-surface leading-relaxed focus:outline-none space-y-3">
+              <p><strong class="text-error">I. LC (35 phút)</strong><br>
+              Nộp ảnh chụp bài Làm + Chữa Part 1, 2 trong <a href="https://canvas.englishcenter.edu.vn/lesson-1-listening" class="text-primary-container underline font-medium">Lesson 1 - Listening</a><br>
+              <strong>- Bước 1 - Làm bài:</strong> Nghe 1 lần, chọn đáp án -&gt; đếm số câu đúng và điền điểm vào Sheet Theo dõi bài tập<br>
+              <strong>- Bước 2 - Chữa bài (Áp dụng với tối thiểu 10 câu sai/khó):</strong> Vào Tập tin của Khóa học trên Canvas LMS, xem video giải thích chi tiết đồng thời mở phần đáp án cuối sách để:<br>
+              + Tra phiên âm và dịch nghĩa từ mới của toàn bộ câu hỏi &amp; đáp án<br>
+              + Part 1: Gạch từ khóa sai nằm trong 3 đáp án sai (sai chủ thể/ bối cảnh/ hành động/ trang phục/ yếu tố khác)<br>
+              + Part 2: Highlight từ khóa ở câu hỏi và dịch ngắn gọn câu hỏi. Phân tích đáp án: đáp đúng là trả lời trực tiếp/ gián tiếp, đáp án sai trả lời cho câu hỏi gì?</p>
+
+              <p><strong class="text-error">II. RC (125 phút)</strong><br>
+              <strong class="text-error">1.</strong> Nộp ảnh chụp bài Chữa + Nộp video dịch <a href="https://canvas.englishcenter.edu.vn/btvn-1-dong-tu" class="text-primary-container underline font-medium">30 câu Bài tập Chia Động từ (BTVN 1)</a><br>
+              <strong>- Bước 1 - Chữa bài:</strong> Vào Tập tin của Khóa học trên Canvas LMS, xem video giải thích chi tiết và chữa theo + ghi chú vào giáo trình <strong>(Áp dụng với tối thiểu 15 câu sai/khó)</strong> - 30 phút<br>
+              <strong>- Bước 2 - Luyện dịch toàn bộ các câu</strong> - 30 phút<br>
+              <strong>- Bước 3 - Quay video dịch toàn bộ các câu.</strong> <strong class="text-error">Lưu ý: Chỉ tay vào giáo trình bản PDF trắng (không take note)</strong> - 15 phút</p>
+
+              <p><strong class="text-error">2.</strong> Nộp ảnh chụp sau khi nghe lý thuyết <a href="https://canvas.englishcenter.edu.vn/lesson-2-dong-tu" class="text-primary-container underline font-medium">Lesson 2: Động từ đặc biệt: to V, Ving, PII</a> và ghi chép lại nội dung quan trọng vào vở - 25 phút</p>
+
+              <p><strong class="text-error">3.</strong> Nộp ảnh chụp giáo trình phần làm <a href="https://canvas.englishcenter.edu.vn/lesson-2-reading" class="text-primary-container underline font-medium">20 câu Bài tập thực hành Động từ trong Lesson 2 - Reading</a><br>
+              <strong>- Bước 1:</strong> Chọn đáp án trong thời gian tối đa 20 phút, không sử dụng từ điển hay công cụ hỗ trợ - 20 phút<br>
+              <strong>- Bước 2:</strong> Đếm số câu đúng và điền điểm vào Sheet Theo dõi bài tập - 5 phút</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer (Strictly Hủy and Lưu) -->
+      <div class="px-gutter-xl py-gutter-lg border-t border-outline-variant bg-surface-container-low flex items-center justify-end gap-gutter-md">
+        <a href="../bai-tap/BaiTap.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Hủy</span>
+        </a>
+        <a href="../bai-tap/BaiTap.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Lưu</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const editor = document.getElementById('rte-editor');
+    document.querySelectorAll('.rte-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.execCommand(btn.dataset.cmd, false, null);
+        editor.focus();
+      });
+    });
+
+    const linkBtn = document.getElementById('insert-link-btn');
+    const linkPopover = document.getElementById('link-popover');
+    const linkTextInput = document.getElementById('link-text-input');
+    const linkUrlInput = document.getElementById('link-url-input');
+    const applyLinkBtn = document.getElementById('apply-link-btn');
+
+    linkBtn.addEventListener('click', () => {
+      linkPopover.classList.toggle('hidden');
+      const sel = window.getSelection().toString().trim();
+      if (sel) linkTextInput.value = sel;
+    });
+
+    applyLinkBtn.addEventListener('click', () => {
+      const text = linkTextInput.value.trim() || 'Tài liệu đính kèm';
+      const url = linkUrlInput.value.trim() || 'https://canvas.englishcenter.edu.vn';
+      const a = document.createElement('a');
+      a.href = url;
+      a.textContent = text;
+      a.className = 'text-primary-container underline font-medium';
+      const p = document.createElement('p');
+      p.appendChild(a);
+      editor.appendChild(p);
+      linkPopover.classList.add('hidden');
+      linkTextInput.value = '';
+      linkUrlInput.value = '';
+    });
+  </script>
+
+
+</body></html>

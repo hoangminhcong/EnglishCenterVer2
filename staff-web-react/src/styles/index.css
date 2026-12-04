@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import './workflow.css';
+@import './shell.css';
+@source "../../packages/ui/src";
+
+body {
+  font-family: var(--ec-font-sans);
+  background-color: var(--ec-staff-bg);
+  color: var(--ec-staff-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

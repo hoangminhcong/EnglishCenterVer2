@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Xếp lớp – Bước 1 — English Center Academic Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005696',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D6FB8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EAF1FF',
+        'on-primary-soft': '#00487F',
+        'secondary': '#49607D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D2E4FF',
+        'on-secondary-container': '#19324D',
+        'tertiary': '#814500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE2',
+        'on-tertiary-container': '#6D3900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'score-pass': '#DCFCE7',
+        'on-score-pass': '#166534',
+        'score-fail': '#FEE2E2',
+        'on-score-fail': '#B91C1C',
+        'pastel-purple': '#EDE9FE',
+        'on-pastel-purple': '#4C1D95',
+        'pastel-yellow': '#FEF08A',
+        'on-pastel-yellow': '#713F12',
+        'pastel-orange': '#FED7AA',
+        'on-pastel-orange': '#7C2D12',
+        'pastel-pink': '#FCE7F3',
+        'on-pastel-pink': '#831843',
+        'pastel-blue': '#DBEAFE',
+        'on-pastel-blue': '#1E3A8A',
+        'background': '#F8F9FF',
+        'on-background': '#191C20',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F3FA',
+        'surface-container': '#ECEEF4',
+        'surface-container-high': '#E6E8EF',
+        'surface-container-highest': '#E1E2E9',
+        'on-surface': '#191C20',
+        'on-surface-variant': '#414751',
+        'outline': '#717782',
+        'outline-variant': '#D5DCE6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+  <!-- Background Context (Skeleton only) -->
+  <div class="min-h-[1024px] flex pointer-events-none select-none" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-72 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant flex flex-col gap-gutter-xs">
+          <div class="h-5 w-40 rounded bg-surface-container"></div>
+          <div class="h-4 w-28 rounded-full bg-primary-soft"></div>
+        </div>
+        <div class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="h-9 rounded bg-surface-container-low"></div>
+          <div class="h-9 rounded bg-primary-soft"></div>
+          <div class="h-9 rounded bg-surface-container-low"></div>
+          <div class="h-9 rounded bg-surface-container-low"></div>
+        </div>
+      </div>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-surface border-b border-outline-variant px-gutter-xl flex items-center">
+        <div class="h-4 w-64 rounded bg-surface-container"></div>
+      </header>
+      <div class="p-page-margin">
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-xl h-80"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-on-background/40 flex items-center justify-center p-gutter-xl">
+    <div class="bg-surface border border-outline-variant rounded-lg w-full max-w-5xl shadow-xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between bg-surface">
+        <h1 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Xếp lớp học viên</h1>
+        <a href="../academic-students-pending/AcademicStudentsPending.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Đóng hộp thoại" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </a>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg bg-background">
+        <!-- 2-Step Horizontal Stepper -->
+        <div class="bg-surface border border-outline-variant rounded-full p-gutter-md grid grid-cols-2 gap-gutter-md">
+          <div class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-full bg-primary-container text-on-primary-container">
+            <span class="w-7 h-7 rounded-full bg-surface text-primary font-label text-label-md flex items-center justify-center shrink-0">1</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Chọn lớp học</span>
+          </div>
+          <div class="flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-full bg-surface-container-low text-on-surface-variant">
+            <span class="w-7 h-7 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md flex items-center justify-center shrink-0">2</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Kiểm tra &amp; đăng ký</span>
+          </div>
+        </div>
+
+        <!-- Row 1: 3 Horizontal Dropdowns -->
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg grid grid-cols-3 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Khóa học</span>
+            <select class="w-full px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+              <option value="all" selected>Tất cả khóa học</option>
+              <option value="fd">FOUNDATION TOEIC</option>
+              <option value="cb">CAMP BOMB TOEIC 450+</option>
+              <option value="sb">SUBMARINE TOEIC 700+</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Cơ sở</span>
+            <select class="w-full px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+              <option value="all" selected>Tất cả cơ sở</option>
+              <option value="cs1">Cơ sở 1 – Hà Đông</option>
+              <option value="cs2">Cơ sở 2 – Hai Bà Trưng</option>
+              <option value="online">TOEIC Online</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Lịch học</span>
+            <select class="w-full px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+              <option value="all" selected>Tất cả lịch học</option>
+              <option value="246-18">Thứ 2, 4, 6 (18:00–19:50)</option>
+              <option value="246-20">Thứ 2, 4, 6 (20:00–21:50)</option>
+              <option value="356-18">Thứ 3, 5, 6 (18:00–19:50)</option>
+              <option value="356-20">Thứ 3, 5, 6 (20:00–21:50)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Row 2: Enrolling Classes Table (Strictly 6 columns) -->
+        <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-primary-soft border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Mã lớp</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Khóa học</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Lịch học</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Cơ sở</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Sĩ số</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Giảng viên</th>
+                </tr>
+              </thead>
+              <tbody id="class-select-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                <tr class="class-row cursor-pointer bg-primary-soft transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-primary font-semibold whitespace-nowrap">HBT-SB12</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface whitespace-nowrap">SUBMARINE TOEIC 700+</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface whitespace-nowrap">Thứ 2, 4, 6 (18:00–19:50)</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface whitespace-nowrap">Cơ sở 1 – Hà Đông</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">16/25</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface whitespace-nowrap">Thầy Minh Đức</td>
+                </tr>
+                <tr class="class-row cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-primary-container font-semibold whitespace-nowrap">TOEIC-FD04</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface whitespace-nowrap">FOUNDATION TOEIC</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface-variant whitespace-nowrap">Thứ 2, 4, 6 (20:00–21:50)</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface-variant whitespace-nowrap">Cơ sở 2 – Hai Bà Trưng</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">18/25</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface-variant whitespace-nowrap">Cô Lan Hương</td>
+                </tr>
+                <tr class="class-row cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-primary-container font-semibold whitespace-nowrap">ONL-CB11</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface whitespace-nowrap">CAMP BOMB TOEIC 450+</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface-variant whitespace-nowrap">Thứ 3, 5, 6 (20:00–21:50)</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface-variant whitespace-nowrap">TOEIC Online</td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">14/20</td>
+                  <td class="px-gutter-lg py-gutter-md text-on-surface-variant whitespace-nowrap">Thầy Minh Đức</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-gutter-xl py-gutter-lg border-t border-outline-variant bg-surface flex items-center justify-between">
+        <a href="../academic-students-pending/AcademicStudentsPending.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-surface border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          Hủy
+        </a>
+        <a href="../popup-xep-lop-buoc-2/PopupXepLopBuoc2.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+          <span>Tiếp tục</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.class-row').forEach(function (row) {
+      row.addEventListener('click', function () {
+        document.querySelectorAll('.class-row').forEach(function (r) {
+          r.classList.remove('bg-primary-soft');
+        });
+        row.classList.add('bg-primary-soft');
+      });
+    });
+  </script>
+
+
+</body></html>

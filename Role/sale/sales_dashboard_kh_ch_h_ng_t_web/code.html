@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Dashboard – Khách hàng từ web — English Center Sales CRM Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005696',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D6FB8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#EAF1FF',
+        'on-primary-soft': '#00487F',
+        'secondary': '#49607D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D2E4FF',
+        'on-secondary-container': '#19324D',
+        'tertiary': '#814500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE2',
+        'on-tertiary-container': '#6D3900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'score-pass': '#DCFCE7',
+        'on-score-pass': '#166534',
+        'score-fail': '#FEE2E2',
+        'on-score-fail': '#B91C1C',
+        'pastel-purple': '#EDE9FE',
+        'on-pastel-purple': '#4C1D95',
+        'pastel-yellow': '#FEF08A',
+        'on-pastel-yellow': '#713F12',
+        'pastel-orange': '#FED7AA',
+        'on-pastel-orange': '#7C2D12',
+        'pastel-pink': '#FCE7F3',
+        'on-pastel-pink': '#831843',
+        'pastel-blue': '#DBEAFE',
+        'on-pastel-blue': '#1E3A8A',
+        'background': '#F8F9FF',
+        'on-background': '#191C20',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F3FA',
+        'surface-container': '#ECEEF4',
+        'surface-container-high': '#E6E8EF',
+        'surface-container-highest': '#E1E2E9',
+        'on-surface': '#191C20',
+        'on-surface-variant': '#414751',
+        'outline': '#717782',
+        'outline-variant': '#D5DCE6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-72 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant">
+          <div class="font-headline text-title-lg font-bold text-primary-container tracking-tight">ENGLISH CENTER</div>
+          <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm uppercase">SALES CRM PORTAL</span>
+        </div>
+
+        <div class="px-gutter-md py-gutter-lg">
+          <div class="px-gutter-md mb-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">TUYỂN SINH (SALES CRM)</div>
+          <nav class="flex flex-col gap-gutter-xs" aria-label="Điều hướng chính">
+            <a href="../sales-dashboard-web/SalesDashboardWeb.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-soft text-primary font-label text-label-lg whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-lg">Sales Dashboard &amp; Khách hàng</span>
+            </a>
+            <a href="../lop-dang-mo/LopDangMo.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="body-md">Lớp đang mở</span>
+            </a>
+            <a href="../dang-ky-khoa-hoc-buoc-1/DangKyKhoaHocBuoc1.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_document</span>
+              <span data-design-text-token="body-md">Đăng ký khóa học</span>
+            </a>
+            <a href="../danh-sach-dang-ky/DanhSachDangKy.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="body-md">Danh sách đăng ký</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="px-gutter-md py-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div>
+          <div class="px-gutter-md mb-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">TÀI KHOẢN CỦA TÔI</div>
+          <nav class="flex flex-col gap-gutter-xs" aria-label="Tài khoản">
+            <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+              <span data-design-text-token="body-md">Thông tin tài khoản</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-body text-body-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">key</span>
+              <span data-design-text-token="body-md">Đổi mật khẩu</span>
+            </a>
+          </nav>
+        </div>
+        <div class="border border-outline-variant rounded p-gutter-md bg-surface-container-lowest">
+          <div class="font-label text-label-md text-on-surface">Cơ sở 1 – Hà Đông</div>
+          <div class="font-mono text-mono-sm text-on-surface-variant">@tuvan • NV-SAL-01</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="h-14 bg-surface border-b border-outline-variant px-gutter-xl flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Thu gọn thanh bên" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dock_to_left</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">English Center – Cổng Quản trị &amp; Vận hành</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Thông báo" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-warning text-on-warning font-label text-label-sm flex items-center justify-center">1</span>
+          </button>
+          <div class="border border-outline-variant rounded px-gutter-md py-1 flex items-center gap-gutter-sm bg-surface">
+            <div class="w-8 h-8 rounded bg-primary-soft text-on-primary-soft font-label text-label-md flex items-center justify-center">LT</div>
+            <div class="leading-tight">
+              <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lê Thanh Thảo</div>
+              <div class="flex items-center gap-1 font-body text-label-sm text-primary-container">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                <span>Tư vấn tuyển sinh (Sale)</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+          <span>English Center</span>
+          <span>&gt;</span>
+          <span>Tuyển sinh (Sales CRM)</span>
+          <span>&gt;</span>
+          <span class="text-on-surface font-medium">Sales Dashboard &amp; Khách hàng</span>
+        </nav>
+
+        <!-- Row 1: 3 Equal Stat Cards -->
+        <section class="grid grid-cols-3 items-stretch gap-gutter-lg">
+          <div class="h-full bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Số khách hàng trong tháng</span>
+            <div class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">48</div>
+          </div>
+
+          <div class="h-full bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Số khách hàng đã đăng ký</span>
+            <div class="font-headline text-display-lg text-primary-container tabular-nums" data-design-text-token="display-lg">12</div>
+          </div>
+
+          <div class="h-full bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant uppercase" data-design-text-token="label-md">Tỷ lệ chuyển đổi</span>
+            <div class="font-headline text-display-lg text-success tabular-nums" data-design-text-token="display-lg">25%</div>
+          </div>
+        </section>
+
+        <!-- Row 2: Segmented Pill Tab Switcher -->
+        <section>
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Danh sách khách hàng" class="inline-flex items-center p-gutter-xs rounded-full bg-surface border border-outline-variant gap-gutter-xs">
+              <a href="../sales-dashboard-web/SalesDashboardWeb.html" role="tab" aria-selected="true" class="px-gutter-lg py-gutter-sm rounded-full bg-primary-container text-on-primary-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">Khách hàng từ web</span>
+              </a>
+              <a href="../sales-dashboard-my-leads/SalesDashboardMyLeads.html" role="tab" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-transparent text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Khách hàng của tôi</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: Khách hàng từ web Table (Strictly 10 columns) -->
+        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-primary-soft border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Họ tên</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">SĐT</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Link Facebook</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Trường</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Cần TOEIC để</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Trình độ hiện tại</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Mục tiêu</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Lộ trình quan tâm</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase whitespace-nowrap">Thời gian nhận tư vấn</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface uppercase text-right whitespace-nowrap">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="web-leads-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface whitespace-nowrap">Nguyễn Minh Anh</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">0987654321</td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <a href="https://facebook.com/minhanh.nguyen" target="_blank" rel="noopener" class="text-primary-container hover:underline">fb.com/minhanh.nguyen</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">ĐH Ngoại thương</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Ra trường &amp; xin việc</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Mất gốc (250–350)</td>
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">650+</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Foundation + Submarine</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant whitespace-nowrap">Tối 19:00 – 21:00</td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="consult-btn inline-flex items-center justify-center px-gutter-md py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary transition-colors duration-state-change">
+                      Tư vấn
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface whitespace-nowrap">Lê Hoàng Long</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">0912345678</td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <a href="https://facebook.com/hoanglong.le" target="_blank" rel="noopener" class="text-primary-container hover:underline">fb.com/hoanglong.le</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">ĐH Bách khoa Hà Nội</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Xét chuẩn đầu ra</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Trung bình (400–450)</td>
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">700+</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Submarine TOEIC 700+</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant whitespace-nowrap">Chiều 14:00 – 17:00</td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="consult-btn inline-flex items-center justify-center px-gutter-md py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary transition-colors duration-state-change">
+                      Tư vấn
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface whitespace-nowrap">Phạm Thu Trang</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">0934567890</td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <a href="https://facebook.com/thutrang.pham" target="_blank" rel="noopener" class="text-primary-container hover:underline">fb.com/thutrang.pham</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Học viện Ngân hàng</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Nâng lương &amp; thăng tiến</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Cơ bản (350–400)</td>
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">550+</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Camp Bomb TOEIC 450+</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant whitespace-nowrap">Sáng 09:00 – 11:30</td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="consult-btn inline-flex items-center justify-center px-gutter-md py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary transition-colors duration-state-change">
+                      Tư vấn
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface whitespace-nowrap">Vũ Đức Mạnh</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">0976123456</td>
+                  <td class="px-gutter-md py-gutter-md whitespace-nowrap">
+                    <a href="https://facebook.com/ducmanh.vu" target="_blank" rel="noopener" class="text-primary-container hover:underline">fb.com/ducmanh.vu</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">ĐH Công nghiệp Hà Nội</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Miễn học phần tiếng Anh</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Mất gốc (200–300)</td>
+                  <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">500+</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">Foundation TOEIC 500+</td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant whitespace-nowrap">Tối 18:00 – 20:00</td>
+                  <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="consult-btn inline-flex items-center justify-center px-gutter-md py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary transition-colors duration-state-change">
+                      Tư vấn
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.consult-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        if (row) row.remove();
+      });
+    });
+  </script>
+
+
+</body></html>
