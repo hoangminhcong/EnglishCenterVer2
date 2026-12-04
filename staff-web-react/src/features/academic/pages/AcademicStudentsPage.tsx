@@ -284,132 +284,139 @@ export function AcademicStudentsPage() {
                 : 'Chọn lớp',
           close,
           <form
-            className="tab-panel"
-            key={preview ? 'preview' : action}
+            key={action}
             onSubmit={(e) => {
               e.preventDefault()
               submit()
             }}
           >
             {action === 'place' && (
-              <ol className="placement-steps" aria-label="Các bước xếp lớp">
+              <ol
+                className="placement-steps"
+                data-preview={!!preview}
+                aria-label="Các bước xếp lớp"
+              >
                 <li aria-current={!preview ? 'step' : undefined}>1. Chọn lớp học</li>
                 <li aria-current={preview ? 'step' : undefined}>2. Kiểm tra &amp; đăng ký</li>
               </ol>
             )}
-            <h2>{text(row, 'fullName')}</h2>
-            {action === 'commit' ? (
-              <div className="attendance-options" role="radiogroup" aria-label="Cam kết">
-                {commitments.map(([v, label]) => (
-                  <label key={v}>
-                    <input
-                      type="radio"
-                      name="commitment"
-                      checked={commit === v}
-                      value={v}
-                      onChange={() => setCommit(v)}
-                    />
-                    <span>{label}</span>
-                  </label>
-                ))}
-              </div>
-            ) : action === 'hold' ? (
-              <p>Xác nhận bảo lưu kết quả và quyền lợi học tập của học viên?</p>
-            ) : preview ? (
-              <>
-                <dl className="summary-values">
-                  {[
-                    ['Gmail', text(preview, 'email')],
-                    ['Khóa', text(preview, 'course', 'courseName')],
-                    ['Lớp', text(preview, 'class', 'classCode')],
-                    ['Cơ sở', text(preview, 'branch')],
-                    ['Lịch', text(preview, 'schedule')],
-                    ['Giảng viên', text(preview, 'teacher')],
-                    ['Sĩ số', text(preview, 'occupancy')],
-                    ['Cam kết', translated(text(preview, 'commitment'), commitments)],
-                    ['Học phí', asMoney(preview.feeVnd)],
-                  ].map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v || '—'}</dd>
-                    </div>
+            <div key={preview ? 'preview' : action} className="tab-panel">
+              <h2>{text(row, 'fullName')}</h2>
+              {action === 'commit' ? (
+                <div className="attendance-options" role="radiogroup" aria-label="Cam kết">
+                  {commitments.map(([v, label]) => (
+                    <label key={v}>
+                      <input
+                        type="radio"
+                        name="commitment"
+                        checked={commit === v}
+                        value={v}
+                        onChange={() => setCommit(v)}
+                      />
+                      <span>{label}</span>
+                    </label>
                   ))}
-                </dl>
-                <button type="button" onClick={() => setPreview(null)}>
-                  Chọn lại lớp
-                </button>
-              </>
-            ) : (
-              <>
-                <div className="wf-bar">
-                  {select(
-                    'Khóa học',
-                    course,
-                    (v) => {
-                      setCourse(v)
-                      setTarget('')
-                    },
-                    choices(rows(courseOptions.data), 'courseId', 'name'),
-                    'Tất cả',
-                  )}
-                  {select(
-                    'Cơ sở',
-                    campus,
-                    (v) => {
-                      setCampus(v)
-                      setTarget('')
-                    },
-                    choices(rows(branches.data), 'id', 'name'),
-                    'Tất cả',
-                  )}
-                  {select(
-                    'Lịch học',
-                    shift,
-                    (v) => {
-                      setShift(v)
-                      setTarget('')
-                    },
-                    [
-                      ['246-18', 'Thứ 2–4–6 · 18h'],
-                      ['246-20', 'Thứ 2–4–6 · 20h'],
-                      ['357-18', 'Thứ 3–5–7 · 18h'],
-                      ['357-20', 'Thứ 3–5–7 · 20h'],
-                    ],
-                    'Tất cả',
-                  )}
                 </div>
-                {table(
-                  ['Mã lớp', 'Khóa học', 'Lịch học', 'Cơ sở', 'Sĩ số', 'Giảng viên'],
-                  rows(available.data).map((r) => {
-                    const id = keyOf(r, 'classId')
-                    return {
-                      key: id,
-                      cells: [
-                        text(r, 'code', 'classCode'),
-                        text(r, 'courseName', 'course'),
-                        text(r, 'schedule'),
-                        text(r, 'branch'),
-                        [text(r, 'occupancy'), text(r, 'capacity')].join('/'),
-                        text(r, 'teacher'),
+              ) : action === 'hold' ? (
+                <p>Xác nhận bảo lưu kết quả và quyền lợi học tập của học viên?</p>
+              ) : preview ? (
+                <>
+                  <dl className="summary-values">
+                    {[
+                      ['Gmail', text(preview, 'email')],
+                      ['Khóa', text(preview, 'course', 'courseName')],
+                      ['Lớp', text(preview, 'class', 'classCode')],
+                      ['Cơ sở', text(preview, 'branch')],
+                      ['Lịch', text(preview, 'schedule')],
+                      ['Giảng viên', text(preview, 'teacher')],
+                      ['Sĩ số', text(preview, 'occupancy')],
+                      ['Cam kết', translated(text(preview, 'commitment'), commitments)],
+                      ['Học phí', asMoney(preview.feeVnd)],
+                    ].map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v || '—'}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <button type="button" onClick={() => setPreview(null)}>
+                    Chọn lại lớp
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="wf-bar">
+                    {select(
+                      'Khóa học',
+                      course,
+                      (v) => {
+                        setCourse(v)
+                        setTarget('')
+                      },
+                      choices(rows(courseOptions.data), 'courseId', 'name'),
+                      'Tất cả',
+                    )}
+                    {select(
+                      'Cơ sở',
+                      campus,
+                      (v) => {
+                        setCampus(v)
+                        setTarget('')
+                      },
+                      choices(rows(branches.data), 'id', 'name'),
+                      'Tất cả',
+                    )}
+                    {select(
+                      'Lịch học',
+                      shift,
+                      (v) => {
+                        setShift(v)
+                        setTarget('')
+                      },
+                      [
+                        ['246-18', 'Thứ 2–4–6 · 18h'],
+                        ['246-20', 'Thứ 2–4–6 · 20h'],
+                        ['357-18', 'Thứ 3–5–7 · 18h'],
+                        ['357-20', 'Thứ 3–5–7 · 20h'],
                       ],
-                    }
-                  }),
-                  'Chưa có lớp phù hợp.',
-                  {
-                    name: 'placement-class',
-                    label: 'Chọn lớp',
-                    value: target,
-                    onChange: setTarget,
-                  },
-                )}
-              </>
-            )}
-            {feedback(save, available, courseOptions)}
-            {formActions(
-              close,
-              save.isPending || (action === 'place' && !target) || (action === 'commit' && !commit),
-              action === 'place' ? (preview ? 'Đăng ký' : 'Kiểm tra') : 'Xác nhận',
-            )}
+                      'Tất cả',
+                    )}
+                  </div>
+                  {table(
+                    ['Mã lớp', 'Khóa học', 'Lịch học', 'Cơ sở', 'Sĩ số', 'Giảng viên'],
+                    rows(available.data).map((r) => {
+                      const id = keyOf(r, 'classId')
+                      return {
+                        key: id,
+                        cells: [
+                          text(r, 'code', 'classCode'),
+                          text(r, 'courseName', 'course'),
+                          text(r, 'schedule'),
+                          text(r, 'branch'),
+                          [text(r, 'occupancy'), text(r, 'capacity')].join('/'),
+                          text(r, 'teacher'),
+                        ],
+                      }
+                    }),
+                    'Chưa có lớp phù hợp.',
+                    {
+                      name: 'placement-class',
+                      label: 'Chọn lớp',
+                      value: target,
+                      onChange: setTarget,
+                    },
+                  )}
+                </>
+              )}
+              {feedback(save, available, courseOptions)}
+              {formActions(
+                close,
+                save.isPending ||
+                  (action === 'place' && !target) ||
+                  (action === 'commit' && !commit),
+                action === 'place' ? (preview ? 'Đăng ký' : 'Kiểm tra') : 'Xác nhận',
+              )}
+            </div>
           </form>,
         )}
     </section>

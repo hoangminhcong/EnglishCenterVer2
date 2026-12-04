@@ -141,7 +141,10 @@ test('Admin sửa khóa giữ nguyên ngưỡng và đổi thứ tự combo', as
   await expect.poll(() => updated?.sessionsCount).toBe(30)
   expect(updated).not.toHaveProperty('passingScore')
   await page.getByRole('button', { name: 'Combo khóa học', exact: true }).click()
-  await page.getByRole('button', { name: 'Sửa', exact: true }).click()
+  const bundle = page
+    .getByRole('row')
+    .filter({ has: page.getByRole('cell', { name: 'Lộ trình', exact: true }) })
+  await bundle.getByRole('button', { name: 'Sửa', exact: true }).click()
   await d.getByRole('button', { name: 'Đưa lên' }).last().click()
   await d.getByRole('button', { name: 'Lưu thay đổi' }).click()
   await expect.poll(() => combo?.courseIds).toEqual(['c2', 'c1'])
@@ -364,6 +367,42 @@ test('Ảnh khóa học được tải trước khi tạo khóa', async ({ page 
     })
   expect(uploaded).toBe(true)
 })
+test('Bảng điểm giữ lớp đã chọn và lưu đúng kỳ thi khi chuyển tab', async ({ page }) => {
+  let created: unknown
+  await staff(page, 'TEACHER', ['grades.view', 'grades.create'], (request, path) => {
+    if (path === '/staff/teacher/classes') {
+      return [
+        { classId: 'one', code: 'EC01' },
+        { classId: 'two', code: 'EC02' },
+      ]
+    }
+    if (path !== '/staff/teacher/grades') return
+    if (request.method() === 'POST') {
+      created = request.postDataJSON()
+      return { gradeId: 'grade-final' }
+    }
+    const query = new URL(request.url()).searchParams
+    const totalScore = query.get('category') === 'MID' ? 625 : 750
+    return { rows: [{ enrollmentId: 'enrolled', fullName: 'Mai An', totalScore }] }
+  })
+  await page.goto('/teacher/gradebook')
+  const picker = page.getByLabel('Lớp', { exact: true })
+  await picker.selectOption('two')
+  await expect(page.getByRole('table')).toHaveCount(1)
+  await expect(page.getByRole('cell', { name: '625' })).toBeVisible()
+  await page.getByRole('button', { name: 'Final Test' }).click()
+  await expect(picker).toHaveValue('two')
+  await expect(page.getByRole('cell', { name: '750' })).toBeVisible()
+  await expect(page.getByRole('cell', { name: '625' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Sửa' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Điểm Final Test' })
+  for (const input of await dialog.getByRole('spinbutton').all()) await input.fill('1')
+  await dialog.getByRole('button', { name: 'Lưu thay đổi' }).click()
+  await expect.poll(() => created).toMatchObject({ classId: 'two', category: 'FINAL' })
+  await page.getByRole('button', { name: 'Middle Test' }).click()
+  await expect(page.getByRole('cell', { name: '625' })).toBeVisible()
+})
+
 test('Giảng viên giao BTVN có chữ gắn link và chấm theo học viên', async ({ page }) => {
   let assignment: unknown, grade: unknown
   await staff(

@@ -10,6 +10,9 @@
   --portal-paper: #fff;
   --portal-inset: #f7fafd;
   --portal-highlight: #e9f5fe;
+  --tab-surface: #eaf2f7;
+  --tab-active: #c3e2f5;
+  --tab-inactive-ink: #536d7d;
   --portal-focus: #287fb9;
   --portal-card: 0 1px 2px rgba(25, 57, 87, 0.04), 0 5px 16px -12px rgba(25, 57, 87, 0.2);
   --portal-lift: 0 1px 2px rgba(25, 57, 87, 0.1), 0 10px 32px -14px rgba(25, 57, 87, 0.26);
@@ -167,6 +170,14 @@
   gap: 16px;
 }
 /* Shared by the workflow forms, Admin controls and account menus. */
+:is(.portal-frame, .portal-dialog) select,
+:is(.portal-frame, .portal-dialog) option {
+  font-weight: 600;
+}
+:is(.portal-frame, .portal-dialog) option:checked {
+  font-weight: 700;
+  color: #194f76;
+}
 :where(.portal-frame, .portal-dialog) select:enabled,
 .portal-frame button[aria-expanded] {
   cursor: pointer;
@@ -212,7 +223,7 @@
       background: var(--portal-paper);
       color: var(--portal-ink);
       box-shadow: var(--portal-lift);
-      font: 400 14px/1.4 var(--ec-font-sans);
+      font: 600 14px/1.4 var(--ec-font-sans);
       text-transform: none;
       letter-spacing: normal;
       transform-origin: center top;
@@ -238,6 +249,10 @@
     :is(.portal-frame, .portal-dialog) select option:is(:checked, :focus-visible, :hover) {
       background: var(--portal-highlight);
       color: var(--portal-blue);
+    }
+    :is(.portal-frame, .portal-dialog) select option:checked {
+      background: var(--tab-active);
+      color: #194f76;
     }
     :is(.portal-frame, .portal-dialog) select::picker-icon {
       color: var(--portal-meta);

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, type CSSProperties } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -92,7 +92,18 @@ export function SalesNewRegistrationPage() {
   return (
     <section className="wf">
       <h1>Đăng ký khóa học</h1>
-      <div className="registration-steps">
+      <div
+        className="registration-steps"
+        role="group"
+        aria-label="Các bước đăng ký khóa học"
+        style={
+          {
+            '--tab-index': step,
+            '--mobile-column': step % 2,
+            '--mobile-row': Math.floor(step / 2),
+          } as CSSProperties
+        }
+      >
         {titles.map((title, i) => (
           <button
             key={title}

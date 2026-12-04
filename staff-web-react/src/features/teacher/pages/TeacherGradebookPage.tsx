@@ -14,6 +14,7 @@ import {
 import {
   feedback,
   table,
+  tabs,
   search,
   select,
   field,
@@ -42,19 +43,15 @@ function part(row: Row, key: string) {
 }
 export function TeacherGradebookPage() {
   const { can } = useStaffAuth()
-  const picker = useClassPicker(),
-    [edit, setEdit] = useState<{ row: Row; category: string } | null>(null)
-  const mid = useResource(
-      teacherPath + 'grades',
-      { classId: picker.classId, category: 'MID' },
-      !!picker.classId,
-    ),
-    final = useResource(
-      teacherPath + 'grades',
-      { classId: picker.classId, category: 'FINAL' },
-      !!picker.classId,
-    ),
-    save = useSave()
+  const picker = useClassPicker()
+  const [category, setCategory] = useState<'MID' | 'FINAL'>('MID')
+  const [edit, setEdit] = useState<{ row: Row; category: 'MID' | 'FINAL' } | null>(null)
+  const grades = useResource(
+    teacherPath + 'grades',
+    { classId: picker.classId, category },
+    !!picker.classId,
+  )
+  const save = useSave()
   return (
     <section className="wf">
       <h1>Bảng điểm</h1>
@@ -62,60 +59,65 @@ export function TeacherGradebookPage() {
         {search('Tìm lớp theo mã', picker.query, picker.setQuery)}
         {select('Lớp', picker.classId, picker.setClass, picker.options)}
       </div>
-      {feedback(picker.classes, mid, final)}
-      {(['MID', 'FINAL'] as const).map((category) => {
-        const data = category === 'MID' ? mid : final
-        return (
-          <div key={category}>
-            <h2>
-              {category === 'MID'
-                ? 'Bảng điểm giữa khóa (Middle Test)'
-                : 'Bảng điểm cuối khóa (Final Test)'}
-            </h2>
-            {table(
-              [
-                'Học viên',
-                ...parts.slice(0, 4).map(([, label, max]) => label + ' (' + max + ')'),
-                'Số câu đúng phần nghe',
-                ...parts.slice(4).map(([, label, max]) => label + ' (' + max + ')'),
-                'Số câu đúng phần đọc',
-                'Điểm nghe quy đổi',
-                'Điểm đọc quy đổi',
-                'Tổng điểm',
-                'Thao tác',
+      {tabs(
+        [
+          ['MID', 'Middle Test'],
+          ['FINAL', 'Final Test'],
+        ],
+        category,
+        setCategory,
+      )}
+      <div
+        key={category}
+        className="tab-panel"
+        role="region"
+        aria-label={category === 'MID' ? 'Middle Test' : 'Final Test'}
+      >
+        {feedback(picker.classes, grades)}
+        {!grades.isLoading &&
+          !grades.isError &&
+          table(
+            [
+              'Học viên',
+              ...parts.slice(0, 4).map(([, label, max]) => label + ' (' + max + ')'),
+              'Số câu đúng phần nghe',
+              ...parts.slice(4).map(([, label, max]) => label + ' (' + max + ')'),
+              'Số câu đúng phần đọc',
+              'Điểm nghe quy đổi',
+              'Điểm đọc quy đổi',
+              'Tổng điểm',
+              'Thao tác',
+            ],
+            rows(grades.data, 'rows').map((r) => ({
+              key: keyOf(r, 'enrollmentId'),
+              cells: [
+                text(r, 'fullName'),
+                ...parts.slice(0, 4).map(([k]) => part(r, k)),
+                text(r, 'listeningRaw', 'rawListening'),
+                ...parts.slice(4).map(([k]) => part(r, k)),
+                text(r, 'readingRaw', 'rawReading'),
+                text(r, 'listeningScore'),
+                text(r, 'readingScore'),
+                text(r, 'totalScore'),
+                <button
+                  disabled={
+                    r.canEdit === false || !can(r.gradeId ? 'grades.update' : 'grades.create')
+                  }
+                  onClick={() => {
+                    save.reset()
+                    setEdit({ row: r, category })
+                  }}
+                >
+                  Sửa
+                </button>,
               ],
-              rows(data.data, 'rows').map((r) => ({
-                key: keyOf(r, 'enrollmentId'),
-                cells: [
-                  text(r, 'fullName'),
-                  ...parts.slice(0, 4).map(([k]) => part(r, k)),
-                  text(r, 'listeningRaw', 'rawListening'),
-                  ...parts.slice(4).map(([k]) => part(r, k)),
-                  text(r, 'readingRaw', 'rawReading'),
-                  text(r, 'listeningScore'),
-                  text(r, 'readingScore'),
-                  text(r, 'totalScore'),
-                  <button
-                    disabled={
-                      r.canEdit === false || !can(r.gradeId ? 'grades.update' : 'grades.create')
-                    }
-                    onClick={() => {
-                      save.reset()
-                      setEdit({ row: r, category })
-                    }}
-                  >
-                    Sửa
-                  </button>,
-                ],
-              })),
-              picker.classId ? 'Chưa có học viên.' : 'Chọn lớp để xem điểm.',
-            )}
-          </div>
-        )
-      })}
+            })),
+            picker.classId ? 'Chưa có học viên.' : 'Chọn lớp để xem điểm.',
+          )}
+      </div>
       {edit &&
         dialog(
-          edit.category === 'MID' ? 'Điểm giữa khóa' : 'Điểm Final',
+          edit.category === 'MID' ? 'Điểm Middle Test' : 'Điểm Final Test',
           () => setEdit(null),
           <form
             onSubmit={(e) => {

@@ -770,7 +770,7 @@ export function TestAuthoringPage() {
       {activeTab === 'questions' && (
         <div className="tab-panel space-y-4">
           {/* Thanh chọn Part */}
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#DCEAF3] bg-white p-3.5 shadow-2xs">
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#DCEAF3] bg-(--tab-surface) p-3.5 shadow-2xs">
             {draft.parts.map((part) => {
               const qCount = part.groups.reduce((s, g) => s + g.questions.length, 0)
               const active = part.partNumber === selectedPart.partNumber
@@ -782,8 +782,8 @@ export function TestAuthoringPage() {
                   onClick={() => setSelectedPartNum(part.partNumber)}
                   className={`part-tab rounded-full px-3.5 py-2 text-xs font-bold transition ${
                     active
-                      ? 'bg-[#2878B8] text-white shadow-2xs'
-                      : 'border border-[#DCEAF3] bg-[#F8FBFD] text-[#243B53] hover:bg-[#EAF6FD]'
+                      ? 'bg-(--tab-active) text-[#184e71] shadow-2xs'
+                      : 'text-(--tab-inactive-ink) hover:bg-white/60'
                   }`}
                 >
                   Part {part.partNumber} • {part.section === 'listening' ? 'LC' : 'RC'} ({qCount}{' '}
